@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin & Win</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #061a14;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  margin-top: 20px;
+  padding: 10px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+/* Wheel */
+.wheel {
+  margin: 20px auto;
+  width: 70vw;
+  max-width: 250px;
+  height: 70vw;
+  max-height: 250px;
+  border-radius: 50%;
+  border: 8px solid gold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #222;
+  transition: transform 3s ease-out;
+}
+
+/* Button */
+button {
+  padding: 12px 20px;
+  background: green;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+/* Loading bar */
+#loading {
+  width: 90%;
+  height: 10px;
+  background: #333;
+  margin: 20px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  display: none;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: lime;
+}
+
+/* Result */
+#result {
+  margin-top: 20px;
+  font-size: 24px;
+  color: yellow;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+/* Video */
+video {
+  width: 95%;
+  max-width: 320px;
+  margin-top: 15px;
+  display: none;
+  border-radius: 12px;
+}
+
+/* Chance text */
+#chance {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🎁 Spin & Win Offer</h2>
+
+  <div class="wheel" id="wheel">SPIN</div>
+
+  <button onclick="spin()">Spin Now</button>
+
+  <div id="chance">⚠️ Only 1 chance left!</div>
+
+  <!-- Loading -->
+  <div id="loading">
+    <div id="bar"></div>
+  </div>
+
+  <!-- Result -->
+  <div id="result"></div>
+
+  <!-- Video -->
+  <video id="myVideo" controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<script>
+
+function spin() {
+  const wheel = document.getElementById("wheel");
+  const loading = document.getElementById("loading");
+  const bar = document.getElementById("bar");
+
+  // Spin animation
+  const randomDeg = Math.floor(Math.random() * 3600);
+  wheel.style.transform = `rotate(${randomDeg}deg)`;
+
+  // Show loading
+  loading.style.display = "block";
+  bar.style.width = "0%";
+
+  let progress = 0;
+  let interval = setInterval(() => {
+    progress += 4;
+    bar.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      // Show result
+      const result = document.getElementById("result");
+      result.innerText = "You won: Unlimited Dua 🤲";
+      result.style.opacity = "1";
+
+      // Show video
+      const video = document.getElementById("myVideo");
+      video.style.display = "block";
+
+      // Play with original voice
+      video.play().catch(() => {
+        console.log("Tap video to play sound");
+      });
+
+    }
+
+  }, 100);
+}
+
+</script>
+
+</body>
+</html>
